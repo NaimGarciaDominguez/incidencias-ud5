@@ -1,3 +1,44 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+}
+
+html, body {
+    height: 100vh;
+}
+
+.principal {
+    display: grid;
+    grid-template-areas: 
+    "cabecera"
+    "cuerpo"
+    "pie";
+    grid-template-rows: auto 1fr auto;
+    min-height: 100dvh;
+}
+
+.cabecera {
+    grid-area: cabecera;
+    border: 1px solid red;
+}
+
+.cuerpo {
+    grid-area: cuerpo;
+    border: 1px solid red;
+}
+
+.pie {
+    grid-area: pie;
+    border: 1px solid red;
+}
+
+.fomulario {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
 [hidden] { display: none !important; }  
 .error { 
     color: #b3261e; 
