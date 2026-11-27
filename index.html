@@ -11,21 +11,82 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zk6oyft361");
     </script>
+    <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-    <head class="cabecera">
+    <header class="cabecera">
         <h1>Test usabilidad y accesibilidad</h1>
-    </head>
+    </header>
+
     <main class="cuerpo">
-        <form action="" class="formulario">
-            <fieldset> 
-                <legend>Prioridad *</legend>
-                <!-- Nombre y apellidos-->
-                <div aria-describedby="Nombre y apellidos del usuario">
-                    <label for="nombre-apellidos">Nombre y apellidos</label>
-                    <input type="text" id="nombre-apellidos" required>
+        <form action="" class="formulario" id="form-incidencia">
+
+            <!-- Nombre y apellidos -->
+            <div>
+                <label for="nombre-apellidos">Nombre y apellidos *</label>
+                <input type="text" id="nombre-apellidos" name="nombre" required>
+            </div>
+
+            <!-- Correo electrónico -->
+            <div>
+                <label for="email">Correo electrónico *</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <!-- Ubicación -->
+            <div>
+                <label for="ubicacion">Ubicación *</label>
+                <select id="ubicacion" name="ubicacion" required>
+                    <option value="">Elige un aula o espacio…</option>
+                    <option value="aula-2-14">Aula 2.14</option>
+                    <option value="aula-informatica">Aula de informática</option>
+                    <option value="biblioteca">Biblioteca</option>
+                    <option value="secretaria">Secretaría</option>
+                    <option value="sala-profesores">Sala de profesores</option>
+                    <option value="pasillo">Pasillo</option>
+                    <option value="otro">Otro espacio</option>
+                </select>
+            </div>
+
+            <!-- Tipo de incidencia -->
+            <fieldset>
+                <legend>Tipo de incidencia *</legend>
+
+                <div>
+                    <input type="radio" id="tipo-hardware" name="tipo" value="hardware" required>
+                    <label for="tipo-hardware">Hardware</label>
                 </div>
 
+                <div>
+                    <input type="radio" id="tipo-software" name="tipo" value="software">
+                    <label for="tipo-software">Software</label>
+                </div>
+
+                <div>
+                    <input type="radio" id="tipo-red" name="tipo" value="red">
+                    <label for="tipo-red">Red</label>
+                </div>
+
+                <div>
+                    <input type="radio" id="tipo-mobiliario" name="tipo" value="mobiliario">
+                    <label for="tipo-mobiliario">Mobiliario</label>
+                </div>
+
+                <div>
+                    <input type="radio" id="tipo-otro" name="tipo" value="otro">
+                    <label for="tipo-otro">Otro</label>
+                </div>
+            </fieldset>
+
+            <!-- Número de inventario -->
+            <div>
+                <label for="inventario">Nº de inventario del equipo</label>
+                <input type="text" id="inventario" name="inventario">
+            </div>
+
+            <!-- Prioridad -->
+            <fieldset>
+                <legend>Prioridad *</legend>
                 <div aria-describedby="Niveles de prioridad de la incidencia">
                     <input type="radio" id="prio-baja" name="prioridad" value="baja" required>
                     <label for="prio-baja">Baja</label>
@@ -35,8 +96,27 @@
                     <label for="prio-alta">Alta</label>
                 </div>
             </fieldset>
+
+            <!-- Fecha -->
+            <div>
+                <label for="fecha">Fecha en que se detectó *</label>
+                <input type="date" id="fecha" name="fecha" required>
+            </div>
+
+            <!-- Descripción -->
+            <div>
+                <label for="descripcion">Descripción de la incidencia *</label>
+                <textarea id="descripcion" name="descripcion" minlength="20" required></textarea>
+            </div>
+
+            <!-- Botones -->
+            <div>
+                <button type="submit">Enviar</button>
+                <button type="reset">Limpiar</button>
+            </div>
         </form>
     </main>
+
     <footer class="pie">
 
     </footer>
